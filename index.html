@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>NetAtlas — a usable map of the whole internet</title>
+<meta name="description" content="NetAtlas maps the internet: 80,000+ networks and their links, undersea cables, exchange points, any domain's route, and the live Tor relay network." />
+<meta property="og:title" content="NetAtlas — a usable map of the whole internet" />
+<meta property="og:description" content="Backbone graph, undersea cables, domain drill-down and the live Tor network, built from public data." />
+<meta property="og:image" content="https://forrest-jones.github.io/netatlas/social.png" />
+<meta name="theme-color" content="#05060f" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#view=backbone" aria-label="NetAtlas home"><img src="./icon.svg" alt="" width="26" height="26" /><span>Net<b>Atlas</b></span></a>
+  <nav class="tabs" role="tablist">
+    <button data-view="backbone" role="tab">Backbone</button>
+    <button data-view="geo" role="tab">Geography</button>
+    <button data-view="light" role="tab">Light&nbsp;Web</button>
+    <button data-view="dark" role="tab">Dark&nbsp;Web</button>
+    <button data-view="about" role="tab">About</button>
+  </nav>
+  <div class="search">
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search AS, org or domain  ( / )" aria-label="Search networks or domains" />
+    <ul id="results" class="results" hidden></ul>
+  </div>
+</header>
+<section id="stats" class="stats" aria-label="Internet stats"></section>
+<main>
+  <div id="graph" class="stage" aria-label="Backbone graph"></div>
+  <div id="map" class="stage" aria-label="World map"></div>
+  <div id="about" class="stage page"></div>
+  <aside id="panel" class="panel" aria-live="polite"></aside>
+  <div id="legend" class="legend"></div>
+  <div id="toast" class="toast" hidden></div>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

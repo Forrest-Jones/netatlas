@@ -1,0 +1,34 @@
+name: Build & deploy NetAtlas
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: '17 6 * * 1' }]   # weekly data refresh, Mondays 06:17 UTC
+  workflow_dispatch:
+permissions: { contents: write, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Refresh public data (weekly run only; falls back to committed snapshot)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          bash scripts/fetch_raw.sh /tmp/raw
+          python3 scripts/build_data.py /tmp/raw public/data
+          node scripts/layout.mjs public/data
+          git config user.name "Forrest Jones"; git config user.email "47764723+Forrest-Jones@users.noreply.github.com"
+          git add public/data && git commit -m "data: weekly refresh $(date -u +%F)" && git push || echo "no data change"
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

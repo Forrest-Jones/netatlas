@@ -1,0 +1,29 @@
+{
+  "name": "netatlas",
+  "version": "1.0.0",
+  "description": "NetAtlas: a usable map of the whole internet \u2014 AS backbone, undersea cables, domain trace and the live Tor relay network.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "data": "bash scripts/fetch_raw.sh raw && python3 scripts/build_data.py raw public/data && node scripts/layout.mjs public/data",
+    "check": "node scripts/check.mjs"
+  },
+  "author": "Forrest Jones",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "graphology": "^0.26.0",
+    "maplibre-gl": "^6.20.0",
+    "sigma": "^4.0.6"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.2",
+    "graphology-layout": "^0.6.1",
+    "graphology-layout-forceatlas2": "^0.10.1",
+    "puppeteer-core": "^25.19.0",
+    "topojson-client": "^3.1.0",
+    "vite": "^8.4.0",
+    "world-atlas": "^2.0.2"
+  }
+}
